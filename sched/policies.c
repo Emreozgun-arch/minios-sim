@@ -97,11 +97,13 @@ static const policy_t policies[] = {
     {"SJF", 0, 0, pick_sjf, better_remaining, NULL, NULL},
     {"SRTF", 1, 0, pick_sjf, better_remaining, NULL, NULL},
     {"PRIO", 1, 0, pick_prio, better_prio, NULL, age_ready},
+    /* RR: head of the queue runs; after q ticks it goes to the tail. */
+    {"RR", 0, 1, pick_head, never_better, NULL, NULL},
 };
 
 const policy_t *policy_find(const char *name)
 {
-    static const char *const opts[] = {"fcfs", "sjf", "srtf", "prio"};
+    static const char *const opts[] = {"fcfs", "sjf", "srtf", "prio", "rr"};
     for (size_t i = 0; i < sizeof opts / sizeof opts[0]; i++)
         if (strcmp(name, opts[i]) == 0)
             return &policies[i];
