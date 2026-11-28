@@ -1,0 +1,14 @@
+# One test per line:  EXPECTED | ARGUMENTS
+# EXPECTED is a file in tests/ that stdout must match exactly, or
+# "error" when the command must exit 1 with a single line on stderr.
+
+# Module A: scheduling
+sched-io.fcfs.csv.expected         | sched -a fcfs --csv tests/sched-io.txt
+sched-preempt.sjf.csv.expected     | sched -a sjf --csv tests/sched-preempt.txt
+sched-preempt.srtf.csv.expected    | sched -a srtf --csv tests/sched-preempt.txt
+sched-prio.prio.csv.expected       | sched -a prio --csv tests/sched-prio.txt
+sched-aging.prio.csv.expected      | sched -a prio --csv tests/sched-aging.txt
+sched-aging.prio-aging2.csv.expected | sched -a prio --aging 2 --csv tests/sched-aging.txt
+sched-rr.rr-q2.csv.expected        | sched -a rr -q 2 --csv tests/sched-rr.txt
+error                              | sched -a fcfs tests/bad-even-bursts.txt
+error                              | sched -a nosuch tests/sched-io.txt
