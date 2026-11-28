@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "util.h"
+#include "../sched/sched.h"
 
 static void usage(void)
 {
@@ -17,7 +18,9 @@ int main(int argc, char **argv)
     }
     const char *cmd = argv[1];
 
-    if (strcmp(cmd, "sched") == 0 || strcmp(cmd, "mem") == 0 ||
+    if (strcmp(cmd, "sched") == 0)
+        return cmd_sched(argc, argv);
+    if (strcmp(cmd, "mem") == 0 ||
         strcmp(cmd, "sync") == 0 || strcmp(cmd, "deadlock") == 0 ||
         strcmp(cmd, "variant") == 0 || strcmp(cmd, "run") == 0 ||
         strcmp(cmd, "fs") == 0) {
