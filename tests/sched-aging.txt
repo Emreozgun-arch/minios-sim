@@ -1,0 +1,6 @@
+# Aging: P1 (prio 2) waits behind P2 (prio 1, long burst).
+# With --aging 2 it reaches prio 0 at t=4 and preempts P2.
+# Without aging P1 waits until t=6.
+# pid arrival priority bursts
+P1 0 2 3
+P2 0 1 6

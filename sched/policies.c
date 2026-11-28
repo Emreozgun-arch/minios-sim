@@ -59,15 +59,49 @@ static int better_remaining(const sim_t *s, int a, int b)
     return key_remaining(&s->w.p[a]) < key_remaining(&s->w.p[b]);
 }
 
+/* Priority: lower number = higher priority. */
+static int key_prio(const pcb_t *p)
+{
+    return p->prio;
+}
+
+static int pick_prio(const sim_t *s)
+{
+    return pick_by_key(s, key_prio);
+}
+
+static int better_prio(const sim_t *s, int a, int b)
+{
+    return key_prio(&s->w.p[a]) < key_prio(&s->w.p[b]);
+}
+
+/* Aging (--aging N): every N ticks a process waits in READY, it gains
+ * one priority level (number - 1, minimum 0). The count restarts each
+ * time it re-enters READY. */
+static void age_ready(sim_t *s)
+{
+    if (s->aging <= 0)
+        return;
+    for (int k = 0; k < s->nready; k++) {
+        pcb_t *p = &s->w.p[s->ready[k]];
+        if (++p->aging_wait >= s->aging) {
+            p->aging_wait = 0;
+            if (p->prio > 0)
+                p->prio--;
+        }
+    }
+}
+
 static const policy_t policies[] = {
     {"FCFS", 0, 0, pick_head, never_better, NULL, NULL},
     {"SJF", 0, 0, pick_sjf, better_remaining, NULL, NULL},
     {"SRTF", 1, 0, pick_sjf, better_remaining, NULL, NULL},
+    {"PRIO", 1, 0, pick_prio, better_prio, NULL, age_ready},
 };
 
 const policy_t *policy_find(const char *name)
 {
-    static const char *const opts[] = {"fcfs", "sjf", "srtf"};
+    static const char *const opts[] = {"fcfs", "sjf", "srtf", "prio"};
     for (size_t i = 0; i < sizeof opts / sizeof opts[0]; i++)
         if (strcmp(name, opts[i]) == 0)
             return &policies[i];

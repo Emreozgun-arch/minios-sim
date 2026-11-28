@@ -1,0 +1,6 @@
+# Preemptive priority (lower number wins).
+# P2 (prio 1) preempts P1 at t=1; P3 (prio 2) runs before P1 (prio 3).
+# pid arrival priority bursts
+P1 0 3 4
+P2 1 1 2
+P3 2 2 1
