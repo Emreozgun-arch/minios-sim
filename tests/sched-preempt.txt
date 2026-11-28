@@ -1,0 +1,6 @@
+# SRTF preemption: P2 arrives with a shorter job and takes the CPU from P1.
+# SJF (non-preemptive) lets P1 finish first, then picks P3 (1) before P2 (2).
+# pid arrival priority bursts
+P1 0 1 6
+P2 1 1 2
+P3 2 1 1

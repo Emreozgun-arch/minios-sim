@@ -18,13 +18,56 @@ static int never_better(const sim_t *s, int a, int b)
     return 0;
 }
 
+/* Keyed policies: the READY process with the smallest key runs.
+ * Ties: earlier arrival into READY, then smaller pid (§4 A4). */
+typedef int (*key_fn)(const pcb_t *p);
+
+static int key_remaining(const pcb_t *p)
+{
+    /* For a READY process that has not started its burst this is the
+     * length of its next CPU burst (SJF); for SRTF it is what is left. */
+    return p->remaining;
+}
+
+static int pick_by_key(const sim_t *s, key_fn key)
+{
+    int best = 0;
+    for (int k = 1; k < s->nready; k++) {
+        const pcb_t *a = &s->w.p[s->ready[k]], *b = &s->w.p[s->ready[best]];
+        int ka = key(a), kb = key(b);
+        if (ka != kb) {
+            if (ka < kb)
+                best = k;
+        } else if (a->ready_tick != b->ready_tick) {
+            if (a->ready_tick < b->ready_tick)
+                best = k;
+        } else if (pid_cmp(a->pid, b->pid) < 0) {
+            best = k;
+        }
+    }
+    return best;
+}
+
+static int pick_sjf(const sim_t *s)
+{
+    return pick_by_key(s, key_remaining);
+}
+
+/* Preemption needs a strictly smaller key; a tie keeps the running process. */
+static int better_remaining(const sim_t *s, int a, int b)
+{
+    return key_remaining(&s->w.p[a]) < key_remaining(&s->w.p[b]);
+}
+
 static const policy_t policies[] = {
     {"FCFS", 0, 0, pick_head, never_better, NULL, NULL},
+    {"SJF", 0, 0, pick_sjf, better_remaining, NULL, NULL},
+    {"SRTF", 1, 0, pick_sjf, better_remaining, NULL, NULL},
 };
 
 const policy_t *policy_find(const char *name)
 {
-    static const char *const opts[] = {"fcfs"};
+    static const char *const opts[] = {"fcfs", "sjf", "srtf"};
     for (size_t i = 0; i < sizeof opts / sizeof opts[0]; i++)
         if (strcmp(name, opts[i]) == 0)
             return &policies[i];
