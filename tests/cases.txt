@@ -42,3 +42,5 @@ bank-brief.expected                | deadlock bank tests/bank-brief.txt
 bank-state.expected                | deadlock bank tests/bank-state.txt
 bank-unsafe.expected               | deadlock bank tests/bank-unsafe.txt
 error                              | deadlock bank tests/bank-bad.txt
+detect-none.expected               | deadlock detect tests/detect-none.txt
+detect-victim.expected             | deadlock detect tests/detect-victim.txt

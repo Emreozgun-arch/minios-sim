@@ -164,5 +164,7 @@ int cmd_deadlock(int argc, char **argv)
         die("deadlock: usage: minios deadlock bank|detect FILE");
     if (strcmp(argv[2], "bank") == 0)
         return cmd_bank(argv[3]);
+    if (strcmp(argv[2], "detect") == 0)
+        return cmd_detect(argv[3]);
     die("deadlock: unknown command '%s'", argv[2]);
 }

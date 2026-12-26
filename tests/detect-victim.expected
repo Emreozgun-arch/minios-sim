@@ -1,0 +1,7 @@
+Available: 0 0 0
+Detection: T0 can finish
+DEADLOCK: T1 T2 T3 T4
+Terminate T4 (holds 2), release 0 0 2
+Available: 0 0 2
+Detection: T0 T2 T1 T3 can finish
+NO DEADLOCK

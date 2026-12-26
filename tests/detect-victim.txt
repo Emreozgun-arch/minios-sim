@@ -1,0 +1,14 @@
+# T2 asks for one more C: T1-T4 deadlock. T1 and T4 both hold 2 units, so
+# the higher number, T4, is terminated first.
+5 3
+0 0 0
+0 1 0
+2 0 0
+3 0 3
+2 1 1
+0 0 2
+0 0 0
+2 0 2
+0 0 1
+1 0 0
+0 0 2
