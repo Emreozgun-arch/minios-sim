@@ -69,6 +69,8 @@ int cmd_sync(int argc, char **argv)
     const char *p = argv[2];
     if (strcmp(p, "race") == 0)
         return cmd_race(argc, argv);
+    if (strcmp(p, "pc") == 0)
+        return cmd_pc(argc, argv);
     /* Variant problems assigned to other students. */
     if (strcmp(p, "rw") == 0 || strcmp(p, "smokers") == 0)
         return not_implemented();

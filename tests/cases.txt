@@ -28,3 +28,6 @@ error                              | variant 12ab
 error                              | sync race -t 4
 error                              | sync race -t 64 -n 10
 notimpl                            | sync rw -r 2 -w 1 -n 2
+verified                           | sync pc -p 2 -c 2 -b 1 -n 40
+verified                           | sync pc -p 3 -c 5 -b 4 -n 200 --seed 7
+error                              | sync pc -p 2 -c 2 -b 0 -n 10
