@@ -3,6 +3,9 @@
 CEN 302 Operating Systems term project: a C11 command-line simulator (`./minios`)
 for CPU scheduling, thread synchronization, deadlocks and memory management.
 
+**Variant:** v = 14, that is MLFQ scheduler, sleeping barber, buddy allocator
+and clock page replacement. **Capstone:** option 1, integrated kernel (`run`).
+
 ## Build
 
 Requires Ubuntu 24.04 with `gcc` and `make`.
@@ -12,6 +15,14 @@ make            # builds ./minios
 make test       # runs the test cases in tests/
 make asan       # AddressSanitizer + UBSan build
 make tsan       # ThreadSanitizer build
+```
+
+If a ThreadSanitizer build stops with `unexpected memory mapping`, the kernel
+uses more address randomization than gcc 13 supports. Turn it off for that one
+command, without changing any system setting:
+
+```sh
+make tsan && RUN="setarch -R" make test
 ```
 
 ## Module A: CPU scheduling
@@ -45,6 +56,45 @@ Choices where the brief leaves room:
 - Aging lowers the priority number by one per N ticks of continuous
   waiting in READY; the count restarts when the process leaves READY.
 
+## Module B: synchronization
+
+```sh
+./minios sync race -t 4 -n 1000000                      # mutex: nothing lost
+./minios sync race -t 4 -n 1000000 --unsafe             # lost updates
+./minios sync pc -p 2 -c 2 -b 1 -n 20 --seed 3          # bounded buffer
+./minios sync philo -n 5 -m 3 --strategy naive          # deadlock, exit status 2
+./minios sync philo -n 5 -m 20 --strategy ordered       # safe: resource ordering
+./minios sync philo -n 5 -m 20 --strategy waiter        # safe: n-1 seats
+./minios sync barber -c 3 -n 20 --seed 1                # variant problem
+```
+
+`csem_t` (`sync/csem.c`) is a counting semaphore built from a mutex and a
+condition variable; every problem above except `race` uses it. Random sleeps
+shrink for large inputs so that each command ends within 30 seconds, and no
+command runs more than 64 threads. The naive philosophers pause 10 ms between
+their two forks, which makes the deadlock appear in practically every run.
+
+## Module C: deadlocks
+
+```sh
+./minios deadlock bank tests/bank-brief.txt             # avoidance (Banker)
+./minios deadlock detect tests/detect-victim.txt        # detection and recovery
+```
+
+Input: a line with the number of processes and of resource types, then the
+sections `Total`, `Max`, `Allocation` (bank) or `Available`, `Allocation`,
+`Request` (detect). A label line before a section and `T0`, `T1`, ... before
+the rows are optional; without labels the order above is used. `bank` files
+end with requests such as `REQ T1 1 0 2`.
+
+## Personal variant
+
+```sh
+./minios variant 220201047              # v and the four picks (brief's example)
+./minios variant 220201047 --workload   # scheduling input
+./minios variant 220201047 --refs       # page reference string
+```
+
 ## Layout
 
 | Folder      | Contents                                   |
@@ -59,8 +109,9 @@ Choices where the brief leaves room:
 
 ## Status
 
-- [x] Module A: scheduling (Milestone 1): five policies, trace, CSV, compare, 7 + 2 tests
-- [ ] Module B: synchronization (Milestone 2)
-- [ ] Module C: deadlocks (Milestone 2)
+- [x] Module A: scheduling (Milestone 1): five policies, trace, CSV, compare
+- [x] Module B: synchronization (Milestone 2), including the sleeping barber
+- [x] Module C: deadlocks (Milestone 2)
+- [x] `variant` command (Milestone 2)
 - [ ] Module D: memory (Final)
-- [ ] Variant and capstone (Final)
+- [ ] Variant scheduler, allocator and page replacement, capstone (Final)
