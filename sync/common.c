@@ -71,6 +71,8 @@ int cmd_sync(int argc, char **argv)
         return cmd_race(argc, argv);
     if (strcmp(p, "pc") == 0)
         return cmd_pc(argc, argv);
+    if (strcmp(p, "philo") == 0)
+        return cmd_philo(argc, argv);
     /* Variant problems assigned to other students. */
     if (strcmp(p, "rw") == 0 || strcmp(p, "smokers") == 0)
         return not_implemented();
