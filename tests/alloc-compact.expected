@@ -1,0 +1,15 @@
+[0-29 P1][30-99 FREE]
+[0-29 P1][30-69 P2][70-99 FREE]
+[0-29 P1][30-69 P2][70-99 P3]
+[0-29 FREE][30-69 P2][70-99 P3]
+[0-29 FREE][30-69 P2][70-99 FREE]
+COMPACT moved 40 KB
+[0-39 P2][40-89 P4][90-99 FREE]
+FAIL A P5 20
+[0-39 P2][40-89 P4][90-99 FREE]
+
+failed requests: 1
+total free: 10 KB
+largest hole: 10 KB
+holes: 1
+external fragmentation: 0.00

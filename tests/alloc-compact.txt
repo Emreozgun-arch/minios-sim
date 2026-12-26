@@ -1,0 +1,8 @@
+# -m 100 --compact: 60 KB are free but in two holes, so P4 needs compaction
+A P1 30
+A P2 40
+A P3 30
+F P1
+F P3
+A P4 50
+A P5 20

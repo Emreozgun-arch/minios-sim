@@ -1,0 +1,12 @@
+# -m 100. After the frees the holes are 0-29, 40-49 and 60-99, so P6 (8 KB)
+# goes to 0 with first fit, 40 with best fit, 60 with worst and next fit...
+A P1 30
+A P2 10
+A P3 10
+A P4 10
+F P1
+F P3
+A P6 8
+A P7 45
+F P2   # merges with the holes next to it
+F P9   # holds no memory

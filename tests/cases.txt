@@ -44,3 +44,13 @@ bank-unsafe.expected               | deadlock bank tests/bank-unsafe.txt
 error                              | deadlock bank tests/bank-bad.txt
 detect-none.expected               | deadlock detect tests/detect-none.txt
 detect-victim.expected             | deadlock detect tests/detect-victim.txt
+
+# Module D: memory
+alloc-fits.first.expected          | mem alloc -a first -m 100 tests/alloc-fits.txt
+alloc-fits.best.expected           | mem alloc -a best -m 100 tests/alloc-fits.txt
+alloc-fits.worst.expected          | mem alloc -a worst -m 100 tests/alloc-fits.txt
+alloc-fits.next.expected           | mem alloc -a next -m 100 tests/alloc-fits.txt
+alloc-compact.expected             | mem alloc -a first -m 100 --compact tests/alloc-compact.txt
+error                              | mem alloc -a first -m 100 tests/alloc-bad.txt
+alloc-buddy.expected               | mem alloc -a buddy -m 64 tests/alloc-buddy.txt
+error                              | mem alloc -a buddy -m 100 tests/alloc-buddy.txt

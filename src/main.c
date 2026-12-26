@@ -5,6 +5,7 @@
 #include "gen.h"
 #include "util.h"
 #include "../deadlock/deadlock.h"
+#include "../mem/mem.h"
 #include "../sched/sched.h"
 #include "../sync/sync.h"
 
@@ -29,9 +30,10 @@ int main(int argc, char **argv)
         return cmd_sync(argc, argv);
     if (strcmp(cmd, "deadlock") == 0)
         return cmd_deadlock(argc, argv);
-    if (strcmp(cmd, "mem") == 0 || strcmp(cmd, "run") == 0 || strcmp(cmd, "fs") == 0) {
+    if (strcmp(cmd, "mem") == 0)
+        return cmd_mem(argc, argv);
+    if (strcmp(cmd, "run") == 0 || strcmp(cmd, "fs") == 0)
         return not_implemented();
-    }
 
     die("unknown command '%s'", cmd);
 }

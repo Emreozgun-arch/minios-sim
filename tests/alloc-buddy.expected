@@ -1,0 +1,12 @@
+[0-15 P1][16-31 FREE][32-63 FREE]
+[0-15 P1][16-31 FREE][32-63 P2]
+[0-15 P1][16-23 P3][24-31 FREE][32-63 P2]
+[0-15 FREE][16-23 P3][24-31 FREE][32-63 P2]
+[0-31 FREE][32-63 P2]
+
+failed requests: 0
+total free: 32 KB
+largest hole: 32 KB
+holes: 1
+external fragmentation: 0.00
+internal fragmentation: 12 KB
