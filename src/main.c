@@ -5,6 +5,7 @@
 #include "gen.h"
 #include "util.h"
 #include "../sched/sched.h"
+#include "../sync/sync.h"
 
 static void usage(void)
 {
@@ -23,8 +24,9 @@ int main(int argc, char **argv)
         return cmd_sched(argc, argv);
     if (strcmp(cmd, "variant") == 0)
         return cmd_variant(argc, argv);
-    if (strcmp(cmd, "mem") == 0 ||
-        strcmp(cmd, "sync") == 0 || strcmp(cmd, "deadlock") == 0 ||
+    if (strcmp(cmd, "sync") == 0)
+        return cmd_sync(argc, argv);
+    if (strcmp(cmd, "mem") == 0 || strcmp(cmd, "deadlock") == 0 ||
         strcmp(cmd, "run") == 0 || strcmp(cmd, "fs") == 0) {
         return not_implemented();
     }

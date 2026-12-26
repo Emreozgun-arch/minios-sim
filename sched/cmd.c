@@ -6,17 +6,6 @@
 #include "sched.h"
 #include "util.h"
 
-static int opt_int(int argc, char **argv, int *i, int min)
-{
-    if (*i + 1 >= argc)
-        die("option %s needs a value", argv[*i]);
-    int v;
-    if (parse_int(argv[*i + 1], &v) != 0 || v < min)
-        die("invalid value '%s' for %s", argv[*i + 1], argv[*i]);
-    (*i)++;
-    return v;
-}
-
 static sim_t *sim_new(const char *file, const policy_t *pol, int quantum, int switch_cost, int aging)
 {
     sim_t *s = calloc(1, sizeof *s);

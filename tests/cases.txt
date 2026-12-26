@@ -1,6 +1,11 @@
 # One test per line:  EXPECTED | ARGUMENTS
 # EXPECTED is a file in tests/ that stdout must match exactly, or
-# "error" when the command must exit 1 with a single line on stderr.
+# one of these words:
+#   error     exit 1 with a single line on stderr
+#   notimpl   prints "not implemented" and exits 1
+#   verified  exit 0 and the last line starts with VERIFIED (real threads,
+#             so the log itself differs between runs)
+#   deadlock  exit 2 and a "DEADLOCK suspected" line
 
 # Module A: scheduling
 sched-io.fcfs.csv.expected         | sched -a fcfs --csv tests/sched-io.txt
@@ -18,3 +23,8 @@ variant.picks.expected             | variant 220201047
 variant.workload.expected          | variant 220201047 --workload
 variant.refs.expected              | variant 220201047 --refs
 error                              | variant 12ab
+
+# Module B: synchronization
+error                              | sync race -t 4
+error                              | sync race -t 64 -n 10
+notimpl                            | sync rw -r 2 -w 1 -n 2

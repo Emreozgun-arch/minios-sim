@@ -1,6 +1,8 @@
 #!/bin/sh
 # Runs every case in tests/cases.txt and prints PASS or FAIL for each.
 # Exit status is 1 if any case fails.
+# RUN is an optional command prefix; ThreadSanitizer builds need
+# RUN="setarch -R" on kernels with high-entropy address randomization.
 
 cd "$(dirname "$0")/.." || exit 1
 pass=0
@@ -17,22 +19,22 @@ while IFS='|' read -r expected args; do
     args=$(echo "$args" | sed 's/^ *//; s/ *$//')
 
     # shellcheck disable=SC2086  # args must split into words
-    ./minios $args >"$tmp_out" 2>"$tmp_err"
+    $RUN ./minios $args >"$tmp_out" 2>"$tmp_err"
     status=$?
 
-    if [ "$expected" = error ]; then
-        if [ "$status" -eq 1 ] && [ "$(wc -l <"$tmp_err")" -eq 1 ]; then
-            ok=1
-        else
-            ok=0
-        fi
-    else
-        if [ "$status" -eq 0 ] && cmp -s "$tmp_out" "tests/$expected"; then
-            ok=1
-        else
-            ok=0
-        fi
-    fi
+    ok=0
+    case "$expected" in
+        error)
+            [ "$status" -eq 1 ] && [ "$(wc -l <"$tmp_err")" -eq 1 ] && ok=1 ;;
+        notimpl)
+            [ "$status" -eq 1 ] && [ "$(cat "$tmp_out")" = "not implemented" ] && ok=1 ;;
+        verified)
+            [ "$status" -eq 0 ] && tail -n 1 "$tmp_out" | grep -q '^VERIFIED' && ok=1 ;;
+        deadlock)
+            [ "$status" -eq 2 ] && grep -q '^DEADLOCK suspected' "$tmp_out" && ok=1 ;;
+        *)
+            [ "$status" -eq 0 ] && cmp -s "$tmp_out" "tests/$expected" && ok=1 ;;
+    esac
 
     if [ "$ok" -eq 1 ]; then
         echo "PASS  $args"

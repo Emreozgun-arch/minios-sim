@@ -35,3 +35,14 @@ int parse_int(const char *s, int *out)
     *out = (int)v;
     return 0;
 }
+
+int opt_int(int argc, char **argv, int *i, int min)
+{
+    if (*i + 1 >= argc)
+        die("option %s needs a value", argv[*i]);
+    int v;
+    if (parse_int(argv[*i + 1], &v) != 0 || v < min)
+        die("invalid value '%s' for %s", argv[*i + 1], argv[*i]);
+    (*i)++;
+    return v;
+}
