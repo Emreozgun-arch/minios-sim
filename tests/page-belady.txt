@@ -1,0 +1,2 @@
+# Belady's anomaly: FIFO has 9 faults with 3 frames but 10 with 4
+1 2 3 4 1 2 5 1 2 3 4 5

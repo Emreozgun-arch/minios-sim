@@ -1,0 +1,2 @@
+# Check case of the brief: 3 frames: FIFO 15, LRU 12, OPT 9, clock 14, LFU 13
+7 0 1 2 0 3 0 4 2 3 0 3 0 3 2 1 2 0 1 7 0 1

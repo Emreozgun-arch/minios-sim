@@ -54,3 +54,13 @@ alloc-compact.expected             | mem alloc -a first -m 100 --compact tests/a
 error                              | mem alloc -a first -m 100 tests/alloc-bad.txt
 alloc-buddy.expected               | mem alloc -a buddy -m 64 tests/alloc-buddy.txt
 error                              | mem alloc -a buddy -m 100 tests/alloc-buddy.txt
+page-brief.fifo.expected           | mem page -a fifo -f 3 --pages --trace tests/page-brief.txt
+page-brief.lru.expected            | mem page -a lru -f 3 --pages --trace tests/page-brief.txt
+page-brief.opt.expected            | mem page -a opt -f 3 --pages --trace tests/page-brief.txt
+page-brief.clock.expected          | mem page -a clock -f 3 --pages --trace tests/page-brief.txt
+page-brief.lfu.expected            | mem page -a lfu -f 3 --pages --trace tests/page-brief.txt
+page-belady.f3.expected            | mem page -a fifo -f 3 --pages tests/page-belady.txt
+page-belady.f4.expected            | mem page -a fifo -f 4 --pages tests/page-belady.txt
+page-addr.expected                 | mem page -a fifo -f 2 -p 100 --trace tests/page-addr.txt
+page-rw.expected                   | mem page -a fifo -f 2 --pages --trace tests/page-rw.txt
+error                              | mem page -a lru -f 3 tests/page-brief.txt

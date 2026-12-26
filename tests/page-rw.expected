@@ -1,0 +1,11 @@
+page 1 FAULT frames [1 -]
+page 2 FAULT frames [1 2]
+page 3 FAULT victim 1 (written back) frames [3 2]
+page 4 FAULT victim 2 frames [3 4]
+page 4 HIT frames [3 4]
+page 5 FAULT victim 3 frames [5 4]
+
+references: 6
+page faults: 5
+hit ratio: 0.17
+write-backs: 1 (still dirty in memory: 1)

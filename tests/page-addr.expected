@@ -1,0 +1,10 @@
+addr 5 page 0 offset 5 FAULT frames [0 -] physical 5
+addr 99 page 0 offset 99 HIT frames [0 -] physical 99
+addr 100 page 1 offset 0 FAULT frames [0 1] physical 100
+addr 250 page 2 offset 50 FAULT victim 0 frames [2 1] physical 50
+addr 120 page 1 offset 20 HIT frames [2 1] physical 120
+addr 0 page 0 offset 0 FAULT victim 1 frames [2 0] physical 100
+
+references: 6
+page faults: 4
+hit ratio: 0.33

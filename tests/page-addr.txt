@@ -1,0 +1,8 @@
+# Addresses for -p 100 and 2 frames: same page with two offsets, last and
+# first byte of neighbouring pages, then a replacement
+5
+99
+100
+250
+120
+0

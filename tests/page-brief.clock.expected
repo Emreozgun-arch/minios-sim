@@ -1,0 +1,26 @@
+page 7 FAULT frames [7 - -]
+page 0 FAULT frames [7 0 -]
+page 1 FAULT frames [7 0 1]
+page 2 FAULT victim 7 frames [2 0 1]
+page 0 HIT frames [2 0 1]
+page 3 FAULT victim 1 frames [2 0 3]
+page 0 HIT frames [2 0 3]
+page 4 FAULT victim 2 frames [4 0 3]
+page 2 FAULT victim 0 frames [4 2 3]
+page 3 HIT frames [4 2 3]
+page 0 FAULT victim 3 frames [4 2 0]
+page 3 FAULT victim 4 frames [3 2 0]
+page 0 HIT frames [3 2 0]
+page 3 HIT frames [3 2 0]
+page 2 HIT frames [3 2 0]
+page 1 FAULT victim 2 frames [3 1 0]
+page 2 FAULT victim 0 frames [3 1 2]
+page 0 FAULT victim 3 frames [0 1 2]
+page 1 HIT frames [0 1 2]
+page 7 FAULT victim 1 frames [0 7 2]
+page 0 HIT frames [0 7 2]
+page 1 FAULT victim 2 frames [0 7 1]
+
+references: 22
+page faults: 14
+hit ratio: 0.36

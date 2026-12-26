@@ -87,6 +87,37 @@ sections `Total`, `Max`, `Allocation` (bank) or `Available`, `Allocation`,
 the rows are optional; without labels the order above is used. `bank` files
 end with requests such as `REQ T1 1 0 2`.
 
+## Module D: memory
+
+```sh
+./minios mem alloc -a best -m 100 tests/alloc-fits.txt          # first, best, worst
+./minios mem alloc -a buddy -m 64 tests/alloc-buddy.txt         # variant allocator
+./minios mem page -a lru -f 3 --pages --trace tests/page-brief.txt    # fifo, lru, opt
+./minios mem page -a clock -f 3 --pages --trace tests/page-brief.txt  # variant
+./minios mem page -a fifo -f 2 -p 100 tests/page-addr.txt       # address translation
+```
+
+Choices where the brief leaves room:
+- The map is printed after every request, also after one that failed.
+- A process holds at most one block. A second `A` for it, or an `F` for a
+  process without memory, prints a `FAIL` line and counts as failed.
+- References may be separated by spaces or lines, so the output of
+  `variant N --refs` can be used directly.
+
+## Bonus features
+
+```sh
+./minios mem alloc -a next -m 100 tests/alloc-fits.txt                    # next fit
+./minios mem page -a lfu -f 3 --pages --trace tests/page-brief.txt        # LFU
+./minios mem alloc -a first -m 100 --compact tests/alloc-compact.txt      # compaction
+./minios mem page -a fifo -f 2 --pages --trace tests/page-rw.txt          # dirty pages
+```
+
+- Compaction runs only with `--compact`, when a request fails although
+  enough memory is free in total.
+- `R 5` and `W 5` mark a reference as a read or a write. Evicting a written
+  page counts as a write-back; without marks the output has no such line.
+
 ## Personal variant
 
 ```sh
@@ -113,5 +144,5 @@ end with requests such as `REQ T1 1 0 2`.
 - [x] Module B: synchronization (Milestone 2), including the sleeping barber
 - [x] Module C: deadlocks (Milestone 2)
 - [x] `variant` command (Milestone 2)
-- [ ] Module D: memory (Final)
-- [ ] Variant scheduler, allocator and page replacement, capstone (Final)
+- [x] Module D: memory, with the buddy allocator and clock replacement (Final)
+- [ ] Variant scheduler (MLFQ) and capstone (Final)
