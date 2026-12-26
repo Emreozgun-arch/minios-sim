@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "gen.h"
 #include "util.h"
 #include "../sched/sched.h"
 
@@ -20,10 +21,11 @@ int main(int argc, char **argv)
 
     if (strcmp(cmd, "sched") == 0)
         return cmd_sched(argc, argv);
+    if (strcmp(cmd, "variant") == 0)
+        return cmd_variant(argc, argv);
     if (strcmp(cmd, "mem") == 0 ||
         strcmp(cmd, "sync") == 0 || strcmp(cmd, "deadlock") == 0 ||
-        strcmp(cmd, "variant") == 0 || strcmp(cmd, "run") == 0 ||
-        strcmp(cmd, "fs") == 0) {
+        strcmp(cmd, "run") == 0 || strcmp(cmd, "fs") == 0) {
         return not_implemented();
     }
 

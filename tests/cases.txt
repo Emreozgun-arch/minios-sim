@@ -12,3 +12,9 @@ sched-aging.prio-aging2.csv.expected | sched -a prio --aging 2 --csv tests/sched
 sched-rr.rr-q2.csv.expected        | sched -a rr -q 2 --csv tests/sched-rr.txt
 error                              | sched -a fcfs tests/bad-even-bursts.txt
 error                              | sched -a nosuch tests/sched-io.txt
+
+# Personal variant (check case of the brief)
+variant.picks.expected             | variant 220201047
+variant.workload.expected          | variant 220201047 --workload
+variant.refs.expected              | variant 220201047 --refs
+error                              | variant 12ab
