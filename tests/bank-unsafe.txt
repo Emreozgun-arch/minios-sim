@@ -1,0 +1,9 @@
+# Unsafe from the start: 1 unit free, everybody needs at least 2 more
+2 1
+Total 5
+Max
+T0 4
+T1 4
+Allocation
+T0 2
+T1 2

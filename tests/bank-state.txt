@@ -1,0 +1,15 @@
+# All four outcomes, no labels. Only a grant may change the state: the last
+# request fits only because the three denied ones before it took nothing.
+3 1
+10
+9
+4
+7
+3
+2
+2
+REQ T1 3
+REQ T0 4
+REQ T0 1
+REQ T1 2
+REQ T2 1

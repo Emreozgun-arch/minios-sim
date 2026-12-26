@@ -36,3 +36,9 @@ verified                           | sync philo -n 5 -m 20 --strategy ordered
 verified                           | sync philo -n 5 -m 20 --strategy waiter --seed 3
 verified                           | sync barber -c 3 -n 40
 verified                           | sync barber -c 1 -n 100 --seed 5
+
+# Module C: deadlocks
+bank-brief.expected                | deadlock bank tests/bank-brief.txt
+bank-state.expected                | deadlock bank tests/bank-state.txt
+bank-unsafe.expected               | deadlock bank tests/bank-unsafe.txt
+error                              | deadlock bank tests/bank-bad.txt
