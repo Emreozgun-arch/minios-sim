@@ -34,3 +34,5 @@ error                              | sync pc -p 2 -c 2 -b 0 -n 10
 deadlock                           | sync philo -n 5 -m 3 --strategy naive
 verified                           | sync philo -n 5 -m 20 --strategy ordered
 verified                           | sync philo -n 5 -m 20 --strategy waiter --seed 3
+verified                           | sync barber -c 3 -n 40
+verified                           | sync barber -c 1 -n 100 --seed 5

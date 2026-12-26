@@ -73,6 +73,8 @@ int cmd_sync(int argc, char **argv)
         return cmd_pc(argc, argv);
     if (strcmp(p, "philo") == 0)
         return cmd_philo(argc, argv);
+    if (strcmp(p, "barber") == 0)
+        return cmd_barber(argc, argv);
     /* Variant problems assigned to other students. */
     if (strcmp(p, "rw") == 0 || strcmp(p, "smokers") == 0)
         return not_implemented();
